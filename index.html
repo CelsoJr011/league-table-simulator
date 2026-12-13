@@ -14,16 +14,48 @@
       <p class="subtitle" data-i18n="header.subtitle">Pick the last results and see who goes up, who goes down and who is still alive</p>
     </div>
     <div class="topbar-actions">
+      <button id="reset-all" class="btn btn-ghost" type="button" data-i18n="header.reset">Reset everything</button>
     </div>
   </header>
 
   <main class="container">
-    <p class="hint">Work in progress: the league rules come first.</p>
+    <nav class="league-tabs" id="league-tabs" data-i18n-aria="league.label" aria-label="League"></nav>
+
+    <section class="focus" id="focus" aria-live="polite" data-i18n-aria="focus.label" aria-label="Team you are following"></section>
+
+    <div class="layout">
+      <section class="panel fixtures-panel">
+        <div class="panel-header">
+          <h2 data-i18n="fixtures.title">Remaining matches</h2>
+          <p class="progress" id="progress"></p>
+        </div>
+        <p class="hint" data-i18n="fixtures.hint">Type a score for any match you want to simulate. Matches left empty count as not played yet.</p>
+        <div class="fixture-actions">
+          <button id="fill-random" class="btn" type="button" data-i18n="fixtures.fillRandom">Fill the rest randomly</button>
+          <button id="clear-picks" class="btn btn-light" type="button" data-i18n="fixtures.clear">Clear my picks</button>
+        </div>
+        <p class="error" id="score-error" role="alert" hidden></p>
+        <div id="fixtures"></div>
+      </section>
+
+      <section class="panel table-panel">
+        <h2 data-i18n="table.title">Table</h2>
+        <div class="table-wrap">
+          <table class="standings">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <ul class="legend" id="legend"></ul>
+        <p class="hint" id="tie-breakers"></p>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
     <span data-i18n="footer.text">Fictional leagues and results, built for study. Made by</span> <a href="https://github.com/CelsoJr011">Celso Junior</a>.
   </footer>
 
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

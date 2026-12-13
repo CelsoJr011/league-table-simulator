@@ -4,6 +4,7 @@ import {
   parseScore, readPicks, buildTable, decidedBy, pendingFixtures, maxPoints,
   zoneStatus, zoneForPosition, randomGoals, fillRandom,
 } from '../js/league.js';
+import { LEAGUES } from '../js/sample-data.js';
 
 // A tiny four-team league, small enough to check every number by hand.
 const teams = [
@@ -138,5 +139,24 @@ test('random goals stay realistic and only fill empty matches', () => {
   assert.equal(Object.keys(filled).length, 4);
   for (const result of Object.values(filled)) {
     assert.ok(result.home >= 0 && result.home <= 4);
+  }
+});
+
+test('sample leagues add up', () => {
+  for (const league of LEAGUES) {
+    const records = league.teams.map((t) => t.record);
+    const sum = (field) => records.reduce((total, r) => total + r[field], 0);
+    assert.equal(sum('won'), sum('lost'), `${league.id}: wins and losses`);
+    assert.equal(sum('goalsFor'), sum('goalsAgainst'), `${league.id}: goals`);
+    assert.equal(sum('drawn') % 2, 0, `${league.id}: draws come in pairs`);
+    for (const r of records) assert.equal(r.won + r.drawn + r.lost, r.played);
+
+    // Every team plays exactly once per remaining round.
+    const rounds = new Set(league.fixtures.map((f) => f.round));
+    for (const round of rounds) {
+      const playing = league.fixtures.filter((f) => f.round === round).flatMap((f) => [f.home, f.away]);
+      assert.equal(new Set(playing).size, league.teams.length, `${league.id}: round ${round}`);
+    }
+    assert.equal(records[0].played + rounds.size, league.totalRounds);
   }
 });

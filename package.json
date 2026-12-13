@@ -1,0 +1,12 @@
+{
+  "name": "league-table-simulator",
+  "version": "1.0.0",
+  "description": "League table simulator for the last rounds of a season: pick results, follow the tie-breakers and see what is already decided",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "author": "Celso de Azevedo Rodrigues Junior",
+  "license": "MIT"
+}

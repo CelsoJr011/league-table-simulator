@@ -1,2 +1,5 @@
-# league-table-simulator
-League table simulator for the last rounds: pick results, follow the tie-breakers and see what is mathematically decided. Vanilla JS, EN/PT/FR.
+# League Table Simulator
+
+Pick the results of the last rounds of a season and see who goes up, who goes down and what is already decided.
+
+Work in progress.

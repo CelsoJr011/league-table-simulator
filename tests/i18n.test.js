@@ -27,7 +27,7 @@ test('every zone and tie-breaker in the sample leagues has a text', () => {
 
 test('fills placeholders', () => {
   assert.equal(translate('pt', 'fixtures.round', { n: 21 }), '21ª rodada');
-  assert.equal(translate('fr', 'zone.promotion', { n: 4 }), 'Montée · 4 premiers');
+  assert.equal(translate('fr', 'zone.playoff', { n: 6 }), 'Barrages · jusqu’à la 6e place');
   assert.equal(translate('en', 'fixtures.progress', { done: 3, total: 18 }), '3 of 18 matches simulated');
 });
 

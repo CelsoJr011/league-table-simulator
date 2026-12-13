@@ -1,9 +1,11 @@
-// All the texts on the screen live here, so translating later is easy.
+// Texts for the three languages I speak: English, Portuguese and French.
 // Keys are grouped by screen area. Club names are not translated: a club is
 // called the same thing in every language.
 
 export const LANGUAGES = {
   en: { label: 'EN', locale: 'en-US', name: 'English' },
+  pt: { label: 'PT', locale: 'pt-BR', name: 'Português' },
+  fr: { label: 'FR', locale: 'fr-FR', name: 'Français' },
 };
 
 const messages = {
@@ -84,6 +86,164 @@ const messages = {
     'table.follow': 'Follow {team}',
 
     'footer.text': 'Fictional leagues and results, built for study. Made by',
+  },
+
+  pt: {
+    'page.title': 'Simulador de Tabela — reta final',
+    'header.subtitle': 'Escolha os últimos resultados e veja quem sobe, quem cai e quem ainda tem chance',
+    'header.language': 'Idioma',
+    'header.reset': 'Recomeçar do zero',
+
+    'league.label': 'Campeonato',
+    'league.second-division': 'Segunda divisão (fictícia)',
+    'league.title-race': 'Briga pelo título (fictícia)',
+    'league.roundsLeft': 'faltam {n} rodadas',
+
+    'focus.label': 'Time que você está acompanhando',
+    'focus.position': '{n}º lugar',
+    'focus.positionFirst': '1º lugar',
+    'focus.points': '{n} pts',
+    'focus.max': 'Máximo possível: {n} pts',
+    'focus.gamesLeft': 'faltam {n} jogos',
+    'focus.gamesLeftOne': 'falta 1 jogo',
+    'focus.noGamesLeft': 'Sem jogos restantes',
+    'focus.levelAbove': 'Empatado em pontos com {team}, atrás no critério {criterion}.',
+    'focus.levelBelow': 'Empatado em pontos com {team}, à frente no critério {criterion}.',
+    'focus.hint': 'Toque em qualquer time da tabela para acompanhá-lo.',
+
+    'criterion.points': 'pontos',
+    'criterion.won': 'vitórias',
+    'criterion.goalDiff': 'saldo de gols',
+    'criterion.goalsFor': 'gols marcados',
+    'criterion.name': 'ordem alfabética (último recurso)',
+
+    'zone.title': 'Título',
+    'zone.promotion': 'Acesso · {n} primeiros',
+    'zone.continental': 'Copa continental · {n} primeiros',
+    'zone.relegation': 'Rebaixamento · {n} últimos',
+
+    'status.top.clinched': 'Garantido',
+    'status.top.open': 'Em aberto',
+    'status.top.out': 'Fora de alcance',
+    'status.bottom.clinched': 'Rebaixado',
+    'status.bottom.open': 'Ameaçado',
+    'status.bottom.out': 'Livre',
+
+    'badge.title': 'Campeão',
+    'badge.promotion': 'Acesso',
+    'badge.continental': 'Top {n}',
+    'badge.relegation': 'Rebaixado',
+
+    'fixtures.title': 'Jogos restantes',
+    'fixtures.hint': 'Digite o placar dos jogos que quiser simular. Jogo em branco conta como ainda não disputado.',
+    'fixtures.round': '{n}ª rodada',
+    'fixtures.fillRandom': 'Preencher o resto no sorteio',
+    'fixtures.clear': 'Limpar meus palpites',
+    'fixtures.progress': '{done} de {total} jogos simulados',
+    'fixtures.invalid': 'Use números inteiros de 0 a {max}.',
+    'fixtures.goalsFor': 'Gols: {team}',
+
+    'table.title': 'Classificação',
+    'table.pos': '#',
+    'table.team': 'Time',
+    'table.played': 'J',
+    'table.won': 'V',
+    'table.drawn': 'E',
+    'table.lost': 'D',
+    'table.goalDiff': 'SG',
+    'table.points': 'Pts',
+    'table.max': 'Máx',
+    'table.decided': 'Definido',
+    'table.playedFull': 'Jogos',
+    'table.wonFull': 'Vitórias',
+    'table.drawnFull': 'Empates',
+    'table.lostFull': 'Derrotas',
+    'table.goalDiffFull': 'Saldo de gols',
+    'table.pointsFull': 'Pontos',
+    'table.maxFull': 'Máximo de pontos ainda possível',
+    'table.tieBreakers': 'Critérios de desempate: {list}.',
+    'table.follow': 'Acompanhar {team}',
+
+    'footer.text': 'Campeonatos e resultados fictícios, projeto de estudo. Feito por',
+  },
+
+  fr: {
+    'page.title': 'Simulateur de classement — sprint final',
+    'header.subtitle': 'Choisissez les derniers résultats et voyez qui monte, qui descend et qui y croit encore',
+    'header.language': 'Langue',
+    'header.reset': 'Tout réinitialiser',
+
+    'league.label': 'Championnat',
+    'league.second-division': 'Deuxième division (fictive)',
+    'league.title-race': 'Course au titre (fictive)',
+    'league.roundsLeft': 'encore {n} journées',
+
+    'focus.label': 'Équipe suivie',
+    'focus.position': '{n}e place',
+    'focus.positionFirst': '1re place',
+    'focus.points': '{n} pts',
+    'focus.max': 'Maximum possible : {n} pts',
+    'focus.gamesLeft': 'encore {n} matchs',
+    'focus.gamesLeftOne': 'encore 1 match',
+    'focus.noGamesLeft': 'Plus aucun match',
+    'focus.levelAbove': 'À égalité de points avec {team}, mais derrière au critère « {criterion} ».',
+    'focus.levelBelow': 'À égalité de points avec {team}, mais devant au critère « {criterion} ».',
+    'focus.hint': 'Touchez une équipe du classement pour la suivre.',
+
+    'criterion.points': 'points',
+    'criterion.won': 'victoires',
+    'criterion.goalDiff': 'différence de buts',
+    'criterion.goalsFor': 'buts marqués',
+    'criterion.name': 'ordre alphabétique (dernier recours)',
+
+    'zone.title': 'Titre',
+    'zone.promotion': 'Montée · {n} premiers',
+    'zone.continental': 'Coupe continentale · {n} premiers',
+    'zone.relegation': 'Relégation · {n} derniers',
+
+    'status.top.clinched': 'Assuré',
+    'status.top.open': 'Encore ouvert',
+    'status.top.out': 'Hors de portée',
+    'status.bottom.clinched': 'Relégué',
+    'status.bottom.open': 'Menacé',
+    'status.bottom.out': 'Maintenu',
+
+    'badge.title': 'Champion',
+    'badge.promotion': 'Promu',
+    'badge.continental': 'Top {n}',
+    'badge.relegation': 'Relégué',
+
+    'fixtures.title': 'Matchs restants',
+    'fixtures.hint': 'Saisissez le score des matchs que vous voulez simuler. Un match laissé vide compte comme pas encore joué.',
+    'fixtures.round': '{n}e journée',
+    'fixtures.fillRandom': 'Compléter au hasard',
+    'fixtures.clear': 'Effacer mes pronostics',
+    'fixtures.progress': 'Matchs simulés : {done} sur {total}',
+    'fixtures.invalid': 'Utilisez des nombres entiers de 0 à {max}.',
+    'fixtures.goalsFor': 'Buts : {team}',
+
+    'table.title': 'Classement',
+    'table.pos': '#',
+    'table.team': 'Équipe',
+    'table.played': 'J',
+    'table.won': 'G',
+    'table.drawn': 'N',
+    'table.lost': 'P',
+    'table.goalDiff': 'Diff.',
+    'table.points': 'Pts',
+    'table.max': 'Max',
+    'table.decided': 'Acquis',
+    'table.playedFull': 'Matchs joués',
+    'table.wonFull': 'Gagnés',
+    'table.drawnFull': 'Nuls',
+    'table.lostFull': 'Perdus',
+    'table.goalDiffFull': 'Différence de buts',
+    'table.pointsFull': 'Points',
+    'table.maxFull': 'Maximum de points encore possible',
+    'table.tieBreakers': 'Critères de départage : {list}.',
+    'table.follow': 'Suivre {team}',
+
+    'footer.text': 'Championnats et résultats fictifs, projet d’étude. Réalisé par',
   },
 };
 

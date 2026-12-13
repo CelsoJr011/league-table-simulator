@@ -16,9 +16,10 @@ const messages = {
     'header.reset': 'Reset everything',
 
     'league.label': 'League',
-    'league.second-division': 'Second division (fictional)',
-    'league.title-race': 'Title race (fictional)',
+    'league.serie-b-2026': 'Série B 2026',
+    'league.laliga-2025-26': 'LaLiga 2025/26',
     'league.roundsLeft': '{n} rounds left',
+    'league.note': 'Real clubs, made-up numbers: the records and the remaining fixtures are fictional.',
 
     'focus.label': 'Team you are following',
     'focus.position': 'Position {n}',
@@ -39,7 +40,8 @@ const messages = {
     'criterion.name': 'alphabetical order (last resort)',
 
     'zone.title': 'Title',
-    'zone.promotion': 'Promotion · top {n}',
+    'zone.promotion': 'Direct promotion · top {n}',
+    'zone.playoff': 'Playoff · up to {n}th',
     'zone.continental': 'Continental cup · top {n}',
     'zone.relegation': 'Relegation · bottom {n}',
 
@@ -52,6 +54,7 @@ const messages = {
 
     'badge.title': 'Champion',
     'badge.promotion': 'Promoted',
+    'badge.playoff': 'Top {n}',
     'badge.continental': 'Top {n}',
     'badge.relegation': 'Relegated',
 
@@ -85,7 +88,7 @@ const messages = {
     'table.tieBreakers': 'Tie-breakers: {list}.',
     'table.follow': 'Follow {team}',
 
-    'footer.text': 'Fictional leagues and results, built for study. Made by',
+    'footer.text': 'Real clubs, fictional numbers, built for study. Made by',
   },
 
   pt: {
@@ -95,9 +98,10 @@ const messages = {
     'header.reset': 'Recomeçar do zero',
 
     'league.label': 'Campeonato',
-    'league.second-division': 'Segunda divisão (fictícia)',
-    'league.title-race': 'Briga pelo título (fictícia)',
+    'league.serie-b-2026': 'Série B 2026',
+    'league.laliga-2025-26': 'LaLiga 2025/26',
     'league.roundsLeft': 'faltam {n} rodadas',
+    'league.note': 'Clubes reais, números inventados: a campanha e os jogos restantes são fictícios.',
 
     'focus.label': 'Time que você está acompanhando',
     'focus.position': '{n}º lugar',
@@ -118,7 +122,8 @@ const messages = {
     'criterion.name': 'ordem alfabética (último recurso)',
 
     'zone.title': 'Título',
-    'zone.promotion': 'Acesso · {n} primeiros',
+    'zone.promotion': 'Acesso direto · {n} primeiros',
+    'zone.playoff': 'Playoff · até o {n}º',
     'zone.continental': 'Copa continental · {n} primeiros',
     'zone.relegation': 'Rebaixamento · {n} últimos',
 
@@ -131,6 +136,7 @@ const messages = {
 
     'badge.title': 'Campeão',
     'badge.promotion': 'Acesso',
+    'badge.playoff': 'Top {n}',
     'badge.continental': 'Top {n}',
     'badge.relegation': 'Rebaixado',
 
@@ -164,7 +170,7 @@ const messages = {
     'table.tieBreakers': 'Critérios de desempate: {list}.',
     'table.follow': 'Acompanhar {team}',
 
-    'footer.text': 'Campeonatos e resultados fictícios, projeto de estudo. Feito por',
+    'footer.text': 'Clubes reais, números fictícios, projeto de estudo. Feito por',
   },
 
   fr: {
@@ -174,9 +180,10 @@ const messages = {
     'header.reset': 'Tout réinitialiser',
 
     'league.label': 'Championnat',
-    'league.second-division': 'Deuxième division (fictive)',
-    'league.title-race': 'Course au titre (fictive)',
+    'league.serie-b-2026': 'Série B 2026',
+    'league.laliga-2025-26': 'LaLiga 2025/26',
     'league.roundsLeft': 'encore {n} journées',
+    'league.note': 'Clubs réels, chiffres inventés : le bilan et les matchs restants sont fictifs.',
 
     'focus.label': 'Équipe suivie',
     'focus.position': '{n}e place',
@@ -197,7 +204,8 @@ const messages = {
     'criterion.name': 'ordre alphabétique (dernier recours)',
 
     'zone.title': 'Titre',
-    'zone.promotion': 'Montée · {n} premiers',
+    'zone.promotion': 'Montée directe · {n} premiers',
+    'zone.playoff': 'Barrages · jusqu’à la {n}e place',
     'zone.continental': 'Coupe continentale · {n} premiers',
     'zone.relegation': 'Relégation · {n} derniers',
 
@@ -210,6 +218,7 @@ const messages = {
 
     'badge.title': 'Champion',
     'badge.promotion': 'Promu',
+    'badge.playoff': 'Top {n}',
     'badge.continental': 'Top {n}',
     'badge.relegation': 'Relégué',
 
@@ -243,7 +252,7 @@ const messages = {
     'table.tieBreakers': 'Critères de départage : {list}.',
     'table.follow': 'Suivre {team}',
 
-    'footer.text': 'Championnats et résultats fictifs, projet d’étude. Réalisé par',
+    'footer.text': 'Clubs réels, chiffres fictifs, projet d’étude. Réalisé par',
   },
 };
 

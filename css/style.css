@@ -11,6 +11,7 @@
      Neutral on purpose: no club colors anywhere. */
   --title: #b7791f;
   --promotion: #15803d;
+  --playoff: #0e7490;
   --continental: #2563eb;
   --relegation: #b42318;
 }
@@ -83,7 +84,8 @@ body {
 
 /* --- league tabs --- */
 
-.league-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.league-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.league-note { margin-bottom: 1rem; }
 
 .league-tabs button {
   font: inherit;
@@ -197,6 +199,7 @@ body {
 /* the first cell carries the zone color, like on TV graphics */
 .standings tr.zone-title td:first-child { box-shadow: inset 4px 0 0 var(--title); }
 .standings tr.zone-promotion td:first-child { box-shadow: inset 4px 0 0 var(--promotion); }
+.standings tr.zone-playoff td:first-child { box-shadow: inset 4px 0 0 var(--playoff); }
 .standings tr.zone-continental td:first-child { box-shadow: inset 4px 0 0 var(--continental); }
 .standings tr.zone-relegation td:first-child { box-shadow: inset 4px 0 0 var(--relegation); }
 .standings tr.followed { background: #e7efe9; }
@@ -226,6 +229,7 @@ body {
 
 .badge-title { background: var(--title); }
 .badge-promotion { background: var(--promotion); }
+.badge-playoff { background: var(--playoff); }
 .badge-continental { background: var(--continental); }
 .badge-relegation { background: var(--relegation); }
 
@@ -233,6 +237,7 @@ body {
 .legend li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
 .legend .zone-title::before { background: var(--title); }
 .legend .zone-promotion::before { background: var(--promotion); }
+.legend .zone-playoff::before { background: var(--playoff); }
 .legend .zone-continental::before { background: var(--continental); }
 .legend .zone-relegation::before { background: var(--relegation); }
 

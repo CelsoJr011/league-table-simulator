@@ -44,10 +44,15 @@ function saveState() {
 
 const league = () => findLeague(state.leagueId);
 const picks = () => (state.picks[state.leagueId] ??= {});
-const followedId = () => state.follow[state.leagueId] ?? league().focusTeam;
+// A team saved in an older version of the demo may not exist anymore, so
+// anything unknown falls back to the league's default team.
+function followedId() {
+  const saved = state.follow[state.leagueId];
+  return league().teams.some((team) => team.id === saved) ? saved : league().focusTeam;
+}
 
 // Everything the screen needs, recalculated from scratch on every change.
-// It's 12 teams and 18 matches, no point in being clever about caching.
+// It's 20 teams and 30 matches at most, no point in being clever about caching.
 function compute() {
   const current = league();
   const results = readPicks(picks());

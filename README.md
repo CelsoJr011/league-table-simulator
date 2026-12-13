@@ -27,16 +27,16 @@ Every fan does this. And every fan has heard someone on TV say a team is "mathem
 
 So I turned the paper into an app. You type the scores you expect (or the ones you're hoping for), the table updates on the spot, and it tells you what is already decided for each team.
 
-> ⚠️ Both leagues are **fictional**. Ponte Preta and Barcelona are the only real names. Every other club, record and fixture was made up. No crests, logos or official images are used.
+> ⚠️ **Real clubs, made-up numbers.** The clubs are the real ones from the Série B 2026 and LaLiga 2025/26, but every record, score and remaining fixture was invented for the demo. This is not the real table of those seasons. No crests, logos or official images are used.
 
 ---
 
 ## Features
 
-- **Two leagues:** a second division where Ponte Preta starts 5th, level on points with 3rd and 4th (yes, I made it dramatic on purpose), and a title race where Barcelona is one point behind two rivals, with a direct clash in the last round
+- **Two leagues with the real clubs:** the **Série B 2026**, where Ponte Preta starts 4th, two points behind a three-way tie at the top (yes, I made it dramatic on purpose), and **LaLiga 2025/26**, where Barcelona is level with Atlético de Madrid, Real Madrid is one point behind, and Barça vs Atlético is the last match
 - Type a score for any remaining match. Empty matches count as not played yet
 - The table, the max possible points and the zones update while you type
-- **Decided** column with badges only when something is certain: *Champion*, *Promoted*, *Top 4*, *Relegated*
+- **Decided** column with badges only when something is certain: *Champion*, *Promoted*, *Top 6* (playoff), *Top 4*, *Relegated*
 - Focus card for the team you follow: position, points, games left and the status of every zone (*Clinched*, *Still open*, *Out of reach*, or *Relegated*, *At risk*, *Safe*)
 - When your team is level on points with a neighbour, it says which tie-breaker decided the order
 - Tap any team in the table to follow it instead
@@ -62,16 +62,16 @@ Each league has its own order in the sample data:
 
 | League | Order |
 |---|---|
-| Second division | points, wins, goal difference, goals scored |
-| Title race | points, goal difference, goals scored, wins |
+| Série B 2026 | points, wins, goal difference, goals scored |
+| LaLiga 2025/26 | points, goal difference, goals scored, wins |
 
-If two teams are level on everything, the last resort is alphabetical order, just so the result doesn't depend on the order of the array. Real competitions use head-to-head or a draw there (it's on the next steps list).
+If two teams are level on everything, the last resort is alphabetical order, just so the result doesn't depend on the order of the array. Real competitions have more criteria (LaLiga, for example, starts with head-to-head), and that's on the next steps list.
 
 ### 3. "Is it mathematically decided?"
 
 My favourite part. For each team I calculate the **max possible points**: current points + 3 × games left.
 
-For a zone at the **top** (title, promotion, continental cup) with N places:
+For a zone at the **top** (title, direct promotion, playoff, continental cup) with N places:
 
 - **Clinched:** fewer than N other teams can still reach my current points
 - **Out of reach:** N or more teams already have more points than my maximum
@@ -85,19 +85,20 @@ For the **relegation** zone (bottom N places, in a league of T teams):
 
 This check **only uses points**, on purpose. If two teams can still finish level, I call it "still open", because tie-breakers depend on goals nobody has scored yet. So when the app says *Clinched*, it really is. Once every match has a score, the final position decides (tie-breakers included).
 
-**Example.** Ponte Preta starts 5th with 31 points. Type a 0 × 2 win at Portal FC in round 20:
+**The Série B 2026 zones** follow the new format of that season: 1st and 2nd go straight up, 3rd to 6th play a playoff for two more spots, and the bottom four go down. In the app that's three zones: *direct promotion* (top 2), *playoff* (top 6) and *relegation* (bottom 4).
+
+**Example.** Ponte Preta starts 4th with 61 points. The playoff is already clinched (only four teams can still reach 61, and there are six places). The fight is for the top 2. Type a 1 × 2 win at Ceará in round 36:
 
 ```
-1. Vale Verde EC   36
-2. Lagoa Azul FC   34
-3. Ponte Preta     34   ← up two places
-4. Serrano FC      31
-5. Portal FC       31
+1. Ponte Preta   64   ← up three places
+2. Ceará         63
+3. Fortaleza     63
+4. Goiás         63
 
-Promotion: Still open
+Direct promotion: Still open
 ```
 
-Third place, but not clinched: Vale Verde, Lagoa Azul, Serrano, Portal, Atlético Tabocas and even Maré Alta can still reach 34 points. Six teams for four spots, so the app won't celebrate yet. Like any fan who has been burned before.
+Top of the table, but not up yet: Ceará, Fortaleza and Goiás can all still reach 64 points. Three teams for two spots, so the app won't celebrate. Like any Ponte fan who has been burned before.
 
 ### 4. Random scores
 
@@ -109,10 +110,10 @@ Every text on the screen comes from `js/i18n.js`, with `{placeholders}` for numb
 
 ```js
 translate('pt', 'fixtures.round', { n: 21 });  // "21ª rodada"
-translate('fr', 'zone.promotion', { n: 4 });   // "Montée · 4 premiers"
+translate('fr', 'zone.playoff', { n: 6 });     // "Barrages · jusqu’à la 6e place"
 ```
 
-- I used the words a fan would use: *rodada*, *saldo de gols*, *acesso*, *rebaixamento*; *journée*, *différence de buts*, *montée*, *maintien*. Column headers too (J V E D SG / J G N P Diff.)
+- I used the words a fan would use: *rodada*, *saldo de gols*, *acesso*, *rebaixamento*; *journée*, *différence de buts*, *montée*, *barrages*, *maintien*. Column headers too (J V E D SG / J G N P Diff.)
 - French typography: non-breaking space before ":" and inside « »
 - Missing key? Falls back to English, then to the key itself
 - One test fails if PT or FR don't have the same keys as EN. Another checks that every zone and tie-breaker in the sample leagues has a text, since the screen builds those keys from the data
@@ -123,7 +124,7 @@ translate('fr', 'zone.promotion', { n: 4 });   // "Montée · 4 premiers"
 ## Technical decisions
 
 - **Rules separated from the screen.** `js/league.js` has no DOM code, so it runs in Node and the tests don't need a browser.
-- **Recalculate everything on each change.** It's 12 teams and 18 matches. Rebuilding the table on every keystroke is simpler than keeping things in sync.
+- **Recalculate everything on each change.** It's 20 teams and 30 matches at most. Rebuilding the table on every keystroke is simpler than keeping things in sync.
 - **Don't redraw the inputs while typing.** Only the table and the focus card are redrawn, otherwise the cursor would jump out of the box after every key.
 - **Save what was typed, not the number.** Picks are stored as text (`{ home: '2', away: '' }`), so a half-typed score survives a reload.
 - **Sample data that adds up.** A test checks that total wins equal total losses, goals scored equal goals conceded, and every team plays once per round. A fan would spot a table that doesn't add up in two seconds.
@@ -138,7 +139,7 @@ league-table-simulator/
 ├── css/style.css         # Layout, zone colors, responsive rules
 ├── js/
 │   ├── league.js         # Rules: table, tie-breakers, max points, decided zones, random scores
-│   ├── sample-data.js    # Two fictional leagues: records before the run-in + remaining fixtures
+│   ├── sample-data.js    # Série B 2026 and LaLiga 2025/26: real clubs, made-up records and fixtures
 │   ├── i18n.js           # EN / PT / FR texts and translate()
 │   └── app.js            # Screen: rendering, events, language switch, localStorage
 ├── tests/
@@ -183,14 +184,14 @@ npm test
 - [ ] Head-to-head as a tie-breaker
 - [ ] "What does my team need?": the minimum results to clinch a zone
 - [ ] Chances of each outcome by simulating the remaining rounds many times
-- [ ] Load a league from a CSV file
+- [ ] Load a league from a CSV file (for example, the real table of a season)
 - [ ] Rewrite the screen in React + TypeScript
 
 ---
 
 ## 🇧🇷 Resumo em português
 
-Simulador de tabela para a reta final de um campeonato. Você digita os placares das últimas rodadas e a classificação se atualiza na hora, com zonas de título, acesso, copa continental e rebaixamento. O app calcula o máximo de pontos que cada time ainda pode fazer e diz o que já está **matematicamente definido** (garantido, em aberto ou fora de alcance). O cálculo usa só pontos, de propósito, porque o desempate depende de gols que ainda não aconteceram. São duas ligas fictícias: uma segunda divisão com a Ponte Preta brigando pelo acesso e uma briga pelo título com o Barcelona. A tela funciona em português, inglês e francês (botões EN / PT / FR no topo). Feito com HTML, CSS e JavaScript puro, com testes das regras, dos dados e das traduções.
+Simulador de tabela para a reta final de um campeonato. Você digita os placares das últimas rodadas e a classificação se atualiza na hora, com zonas de título, acesso, copa continental e rebaixamento. O app calcula o máximo de pontos que cada time ainda pode fazer e diz o que já está **matematicamente definido** (garantido, em aberto ou fora de alcance). O cálculo usa só pontos, de propósito, porque o desempate depende de gols que ainda não aconteceram. As ligas usam os clubes reais da Série B 2026 (com o formato novo: dois sobem direto, do 3º ao 6º vão para o playoff, quatro caem) e da LaLiga 2025/26, com a Ponte Preta brigando pelo acesso direto e o Barcelona pelo título. Os clubes são reais, mas a campanha, os placares e os jogos restantes são inventados. A tela funciona em português, inglês e francês (botões EN / PT / FR no topo). Feito com HTML, CSS e JavaScript puro, com testes das regras, dos dados e das traduções.
 
 ---
 
